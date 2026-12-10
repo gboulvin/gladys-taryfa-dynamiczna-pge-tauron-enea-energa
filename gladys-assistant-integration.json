@@ -8,8 +8,8 @@
     "de": "Dynamische Strompreise in Polen (PGE, Tauron, Enea, Energa) in Echtzeit",
     "es": "Precios dinámicos de la electricidad en Polonia (PGE, Tauron, Enea, Energa)"
   },
-  "version": "1.1.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa:1.1.0",
+  "version": "1.2.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa:1.2.0",
   "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa/main/cover.png",
   "categories": ["energy"],

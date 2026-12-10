@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-10
+
 ## [1.1.0] - 2026-12-10
 
 ### Added
@@ -27,5 +29,6 @@ the notes of the version's GitHub Release.
 
 - The demo devices, scene trigger, action and widget, and the weather example of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa/releases/tag/v1.1.0
