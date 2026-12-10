@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Taryfa dynamiczna integration, created from the Gladys JavaScript template.
+- Dynamic electricity prices in Poland (PGE, Tauron, Enea, Energa) from the open PSE API: a "Dynamic tariff (Poland)" device with the current, next, lowest, highest and average price in PLN/kWh (supplier markup and VAT configurable) and cheap / expensive period states.
+- Scene triggers "Price level changed" and "Tomorrow's prices published", scene actions "Refresh the prices" and "Find the cheapest window", and the "Dynamic tariff" dashboard widget (live prices, curve, cheapest window).
+- "Test the PSE connection" button in the configuration, and manifest texts, documentation and cover in English, French, German and Spanish.
+- Cloud-only transport, limited to Poland (`countries: ["PL"]`, Gladys 5.3.0 or later).
+
+### Changed
+
+- The integration SDK is already at its latest version (`@gladysassistant/integration-sdk` 0.16.1).
+
+### Removed
+
+- The demo devices, scene trigger, action and widget, and the weather example of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa/commits/main

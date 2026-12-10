@@ -1,31 +1,32 @@
 // -----------------------------------------------------------------------------
-// Integration configuration.
-//
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Integration configuration, filled in by the user from the `config_schema` of
+// the manifest. The SDK fetches it (`gladys.getConfig()`) and notifies every
+// change (`gladys.onConfigUpdated()`); this module gives the defaults and
+// normalizes the received object so the rest of the code never meets
+// `undefined` or a number sent as a string.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
+// MUST stay consistent with the `default` values of the manifest `config_schema`
+// (checked by test/manifest.test.js).
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  // Supplier margin added to the market price, in PLN/kWh, before VAT.
+  markup: 0,
+  // VAT in percent, applied to (market price + markup).
+  vat: 23,
+  // Number of cheapest / most expensive hours of the day that flag a "cheap" /
+  // "expensive" period.
+  cheap_hours: 6,
+  expensive_hours: 4,
+  // Seconds between two refreshes. Gladys polls at most once a minute.
+  poll_frequency: 60,
 };
+
+function numberOr(value, fallback) {
+  const parsed = Number(value);
+  return value === undefined || value === null || value === '' || !Number.isFinite(parsed)
+    ? fallback
+    : parsed;
+}
 
 /**
  * Merge the user config with the defaults.
@@ -33,13 +34,13 @@ export const DEFAULT_CONFIG = {
  */
 export function normalizeConfig(raw = {}) {
   return {
-    ...DEFAULT_CONFIG,
-    ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
+    markup: Math.max(0, numberOr(raw.markup, DEFAULT_CONFIG.markup)),
+    vat: Math.max(0, numberOr(raw.vat, DEFAULT_CONFIG.vat)),
+    cheap_hours: Math.min(12, Math.max(1, numberOr(raw.cheap_hours, DEFAULT_CONFIG.cheap_hours))),
+    expensive_hours: Math.min(
+      12,
+      Math.max(1, numberOr(raw.expensive_hours, DEFAULT_CONFIG.expensive_hours)),
+    ),
+    poll_frequency: Math.max(60, numberOr(raw.poll_frequency, DEFAULT_CONFIG.poll_frequency)),
   };
 }
