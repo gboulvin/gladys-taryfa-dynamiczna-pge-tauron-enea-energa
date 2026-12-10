@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - Dynamic electricity prices in Poland (PGE, Tauron, Enea, Energa) from the open PSE API: a "Dynamic tariff (Poland)" device with the current, next, lowest, highest and average price in PLN/kWh (supplier markup and VAT configurable) and cheap / expensive period states.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, scene trigger, action and widget, and the weather example of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-taryfa-dynamiczna-pge-tauron-enea-energa/releases/tag/v1.1.0
