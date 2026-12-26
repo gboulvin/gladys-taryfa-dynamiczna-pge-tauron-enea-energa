@@ -14,11 +14,19 @@ export const SLOT_MS = 15 * 60 * 1000;
 
 export const LEVELS = { CHEAP: 'cheap', NORMAL: 'normal', EXPENSIVE: 'expensive' };
 
+// Formatters are built once and reused: each holds native memory the garbage
+// collector does not see, so one per call grows the container's memory.
 const dateParts = new Intl.DateTimeFormat('en-CA', {
   timeZone: TIME_ZONE,
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
+});
+const timeParts = new Intl.DateTimeFormat('en-GB', {
+  timeZone: TIME_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
 });
 
 /** `YYYY-MM-DD` of an instant, on the Polish wall clock. */
@@ -28,12 +36,7 @@ export function warsawDate(instant) {
 
 /** `HH:MM` of an instant, on the Polish wall clock. */
 export function warsawTime(instant) {
-  return new Intl.DateTimeFormat('en-GB', {
-    timeZone: TIME_ZONE,
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).format(instant);
+  return timeParts.format(instant);
 }
 
 /** The Polish calendar day after `YYYY-MM-DD`. */
